@@ -607,6 +607,7 @@ do
 
 	---@type table<string, vim.lsp.Config>
 	local servers = {
+		-- c
 		clangd = {
 			cmd = {
 				vim.fn.executable(local_clangd) == 1 and local_clangd or 'clangd',
@@ -616,11 +617,31 @@ do
 				'--header-insertion=never',
 			},
 		},
+
 		-- gopls = {},
-		-- gopls = {},
-		-- pyright = {},
-		-- rust_analyzer = {},
-		--
+
+		-- python
+		basedpyright = {
+			settings = {
+				basedpyright = {
+					analysis = {
+						-- 'basic' or 'standard' avoids overwhelming warnings on untyped code
+						typeCheckingMode = 'standard',
+						autoSearchPaths = true,
+						useLibraryCodeForTypes = true,
+					},
+				},
+			},
+		},
+		ruff = {
+			-- Optional: disable hover in favor of basedpyright so you don't get duplicate popups
+			on_attach = function(client, _)
+				client.server_capabilities.hoverProvider = false
+			end,
+		},
+
+	-- rust_analyzer = {},
+	--
 		-- Some languages (like typescript) have entire language plugins that can be useful:
 		--    https://github.com/pmizio/typescript-tools.nvim
 		--
@@ -916,7 +937,7 @@ do
 		vim.opt.shiftwidth = 4           -- Size of an indent
 		vim.opt.softtabstop = 0          -- Match tabs exactly without inserting spaces
 		vim.opt.number = true            -- Show line numbers
-		vim.opt.relativenumber = true    -- Show relative line numbers
+		--vim.opt.relativenumber = true    -- Show relative line numbers
 		vim.opt.hlsearch = true          -- Highlight search results
 		vim.opt.incsearch = true         -- Show search matches while typing
 		vim.opt.ignorecase = true        -- Ignore case in search patterns

@@ -646,7 +646,18 @@ do
 		--    https://github.com/pmizio/typescript-tools.nvim
 		--
 		-- But for many setups, the LSP (`ts_ls`) will work just fine
-		-- ts_ls = {},
+		-- typescript / javascript
+		ts_ls = {},
+
+		-- json
+		jsonls = {
+			settings = {
+				json = {
+					schemas = require('schemastore').json.schemas(),
+					validate = { enable = true },
+				},
+			},
+		},
 
 		stylua = {}, -- Used to format Lua code
 

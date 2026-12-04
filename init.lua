@@ -945,7 +945,7 @@ do
 		-- chab stuff
 		-- GENERAL SETTINGS --------------------------------------------------------
 		vim.keymap.set('n', 'gd', vim.lsp.buf.definition, { desc = "Go to Definition" })
-		vim.opt.expandtab = false        -- Use actual tabs instead of spaces
+		vim.opt.expandtab = true         -- Use actual tabs instead of spaces
 		vim.opt.tabstop = 4              -- Number of spaces a tab counts for
 		vim.opt.shiftwidth = 4           -- Size of an indent
 		vim.opt.softtabstop = 0          -- Match tabs exactly without inserting spaces

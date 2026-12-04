@@ -605,6 +605,8 @@ do
 	-- for puma's fuckass old ass OS
 	local local_clangd = vim.fn.expand '~/.local/bin/clangd'
 
+	vim.pack.add { gh 'b0o/SchemaStore.nvim' }
+
 	---@type table<string, vim.lsp.Config>
 	local servers = {
 		-- c
